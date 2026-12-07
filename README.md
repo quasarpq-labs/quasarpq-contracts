@@ -20,16 +20,20 @@
 
 ---
 
-## Why Post-Quantum on Stellar?
+## What It Does
 
-Classical Stellar accounts rely on Ed25519 elliptic-curve signatures. A sufficiently powerful fault-tolerant quantum computer running Shor's algorithm can derive Ed25519 private keys from exposed public keys on the ledger.
+`quasarpq-contracts` is the on-chain smart-account layer of **QuasarPQ** (`quasarpq-labs`). It lets any Stellar user or organization deploy a **quantum-resistant smart wallet** on Soroban that verifies **Merkle-authenticated Winternitz One-Time Signatures (WOTS+)**—with optional **Hybrid (Ed25519 + WOTS+)** dual-signature enforcement—using Stellar's native `SHA-256` host function.
 
-`QuasarAccount` solves this on Soroban today without protocol forks:
-- **Native SHA-256 WOTS+ (`w=16`, `n=32`, `len=67`)**: Fits comfortably within Soroban's transaction CPU and memory budgets.
-- **Domain-Separated Hashing**: Explicit prefixes (`QPQ1`, `QPQ_PK`, `QPQ_NODE`) prevent multi-target and leaf/internal-node confusion attacks.
-- **Atomic Initialization (`__constructor`)**: Prevents deploy-to-init front-running.
-- **Anti-Reuse Guard**: Permanently marks each spent `(generation, leaf_index)` in Soroban persistent storage with TTL extension.
-- **Hybrid Mode**: Requires both a classical Ed25519 signature (e.g. Freighter/hardware wallet) and a WOTS+ proof for defense-in-depth.
+## The Problem It Solves
+
+Every standard Stellar account relies on classical **Ed25519** elliptic-curve cryptography. Once a user broadcasts a signed transaction, their public key and signature are permanently visible on the public ledger—leaving long-term vaults vulnerable to **"harvest-now, forge-later"** attacks by future fault-tolerant quantum computers running Shor's algorithm. Until now, Stellar developers had no Soroban-compatible, CPU-budget-safe post-quantum signature verifier or anti-reuse one-time-signature account contract.
+
+## Who It Is For
+
+- **Long-Term Stellar Holders & Treasuries** protecting high-value XLM or Soroban Asset Contract (SAC) reserves against future quantum key-recovery attacks.
+- **DAO & Institutional Custody Teams** wanting **Hybrid (Ed25519 + WOTS+)** defense-in-depth without giving up existing wallet workflows.
+- **Soroban & Cryptography Developers** building post-quantum account abstraction (`__check_auth`) and hash-based signature schemes on Stellar.
+- **Drips Wave Open-Source Contributors** looking for well-scoped Rust, Soroban, and post-quantum cryptography issues.
 
 ---
 
